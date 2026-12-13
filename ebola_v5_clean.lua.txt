@@ -1,0 +1,2594 @@
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/deividcomsono/Obsidian/main/Library.lua"))()
+library.CornerRadius = 8
+library.Scheme.BackgroundColor = Color3.fromHex("000000")
+library.Scheme.MainColor = Color3.fromHex("111111")
+library.Scheme.AccentColor = Color3.fromHex("ff9000")
+library.Scheme.OutlineColor = Color3.fromHex("222222")
+library.Scheme.FontColor = Color3.fromHex("ffffff")
+
+local window = library:CreateWindow({
+  Title = "<b><font color=\"#ffffff\">Ebola</font> <font color=\"#ff9000\">V5</font></b>",
+  Footer = "<b>Ebola V5 | PH Premium Hub | best script ever | Owner is Estrada</b>",
+  Icon = "biohazard",
+  Font = Enum.Font.Gotham,
+  NotifySide = "Right",
+  ShowCustomCursor = true,
+  Center = true,
+  AutoShow = true,
+  Resizable = true,
+  Size = UDim2.fromOffset(980, 920),
+  CornerRadius = 8,
+  EnableSidebarResize = true,
+  EnableCompacting = true,
+  SidebarCompacted = false,
+  SidebarCompactWidth = 56,
+  MinSidebarWidth = 150,
+  CompactWidthActivation = 100,
+  BackgroundImage = "rbxassetid://0",
+  Animations = {
+    ToggleWindow = false,
+    TabSwitch = true,
+    Groupbox = true,
+    Dropdown = true,
+    KeyPicker = true,
+  },
+  TabTransitionTime = 0.28,
+  TabSwipeOffset = 24,
+  TabSwipeFrom = "auto",
+})
+
+local f1
+
+if library.ScreenGui then
+  function f1(p1)
+    if p1:IsA("TextLabel") or p1:IsA("TextButton") then
+      p1.RichText = true
+    end
+  end
+
+  for index, value in ipairs(library.ScreenGui:GetDescendants()) do
+    f1(value)
+  end
+
+  library.ScreenGui.DescendantAdded:Connect(function(descendant) f1(descendant) end)
+end
+
+local function f2(p2, p3, p4)
+  library:Notify({
+    Title = "<b><font color=\"#ff9000\">Ebola V5 PH</font></b> - " .. (p2 or "ALERT"),
+    Description = p3 or "PH Edition | best script ever | Owner is Estrada",
+    Time = p4 or 2.5,
+  })
+end
+
+local v1 = { "[OP]", "[MULTI]", "[PH Hub]" }
+
+local v2 = {
+  "[OP]", "[MULTI]", "[FAST]", "[Strong]", "[LOCK]", "[Experimental]", "[best script ever]",
+  "[Ebola HvH]",
+}
+
+local v3 = {
+  "[OP]", "[MULTI]", "[FAST]", "[Strong]", "[LOCK]", "[Experimental]", "[best script ever]",
+  "[PH Premium]", "[Bypass]", "[VIP]", "[Godmode]", "[Hub]", "[XXX]", "[1080p]", "[60FPS]",
+  "[Hub_exclusive]", "[No_Lag]", "[Ultra]", "[Max]", "[Extreme]", "[PH_Bypass]", "[Ebola HvH]",
+}
+
+local function f3(p5, p6, p7, p8, p9)
+  for index2, value2 in ipairs(p8) do
+    local v4 = p6 .. " " .. value2
+
+    p5:AddToggle(p7 .. "_" .. value2:gsub("[%[%]%s+]", "_"), {
+      Text = v4,
+      Default = false,
+      Tooltip = (p9 or v4) .. " - best script ever | owner is estrada",
+      Callback = function(value3)
+        if value3 then
+          f2(v4, "active | best script ever | owner is estrada")
+        end
+      end,
+    })
+  end
+end
+
+local v5 = {
+  Home = window:AddTab("<b>Home</b>", "house", "Welcome to Ebola V5"),
+  Combat = window:AddTab(
+    "<b>Combat</b>", "crosshair", "Non blobman kicks, ownership and sex kick"
+  ),
+  Defence = window:AddTab(
+    "<b>Defence</b>", "shield-alert", "Anti grab, struggle spam and break pcld"
+  ),
+  Gucci = window:AddTab("<b>Gucci</b>", "crown", "Remove gucci kick and seat hijacks"),
+  Snowball = window:AddTab(
+    "<b>Snowball</b>", "snowflake", "Anti snowball and by snowball crash"
+  ),
+  Blobman = window:AddTab("<b>Blobman</b>", "bot", "Blobman swallow, chew and orbit flings"),
+  Vehicles = window:AddTab(
+    "<b>Vehicles</b>", "truck", "Tractor ram, train fling and car physics"
+  ),
+  Barrier = window:AddTab(
+    "<b>Barrier</b>", "shield", "House barrier break and safehouse bypass"
+  ),
+  Desync = window:AddTab("<b>Desync</b>", "wind", "Spin desync, fake lag and cframe offset"),
+  Poses = window:AddTab(
+    "<b>Poses</b>", "person-standing", "Penis pose, beam grab and pelvic tilt"
+  ),
+  Supergrab = window:AddTab(
+    "<b>Supergrab</b>", "hand", "Supergrab aura, reach and drag velocity"
+  ),
+  Welds = window:AddTab("<b>Welds</b>", "paperclip", "Weld fling, attach and motor6d glitch"),
+  Ragdoll = window:AddTab(
+    "<b>Ragdoll</b>", "user-x", "Super ragdoll, unragdoll and limp bypass"
+  ),
+  Void = window:AddTab("<b>Void</b>", "arrow-down", "Void pit pull, black hole and anti-void"),
+  Cannons = window:AddTab(
+    "<b>Cannons</b>", "target", "Cannon auto-fire, barrel lock and launch"
+  ),
+  Seats = window:AddTab("<b>Seats</b>", "armchair", "Seat trap, auto dismount and bench yeet"),
+  Network = window:AddTab(
+    "<b>Network</b>", "wifi", "Packet choke, ping spiker and netowner steal"
+  ),
+  Visuals = window:AddTab("<b>Visuals</b>", "eye", "Hitbox expander, tracer line and void esp"),
+  Hitbox = window:AddTab("<b>Hitbox</b>", "box", "Reach expand, torso expand and arm stretch"),
+  Physics = window:AddTab(
+    "<b>Physics</b>", "activity", "Zero gravity, infinite bounce and slide"
+  ),
+  Troll = window:AddTab("<b>Troll</b>", "flame", "Ahmad fuck, fake crash and skid roaster"),
+  Leaks = window:AddTab("<b>Leaks</b>", "file-code", "Stolen xocu leak pastes and confessions"),
+  Estrada = window:AddTab("<b>Estrada</b>", "zap", "Estrada private godmode and supreme power"),
+  Settings = window:AddTab("<b>Settings</b>", "cog", "Panic button, themes and fake configs"),
+}
+
+local values = {
+  "HumanoidRootPart", "Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg",
+}
+
+local values2 = {
+  "NetOwner Hook v1", "PCLD Nullifier", "TouchInterest Flood", "SimulationRadius Max",
+  "xocu Decompiled Hook",
+}
+
+local function f4(p10, p11, p12)
+  task.spawn(function()
+    local placeholderText = Instance.new("TextLabel")
+    placeholderText.Name = "PlaceholderText"
+    placeholderText.Size = UDim2.fromScale(1, 1)
+    placeholderText.BackgroundTransparency = 1
+    placeholderText.Font = Enum.Font.GothamBold
+    placeholderText.RichText = true
+    placeholderText.TextSize = 13
+    placeholderText.TextColor3 = Color3.fromRGB(150, 150, 160)
+
+    placeholderText.Text = "<b>" .. (p12.title or "VIDEO")
+      .. " (30 FPS)</b><br/><font size=\"11\" color=\"#ff9000\">Catbox Sprite Sheet Bekleniyor</font>"
+
+    placeholderText.Parent = p10
+
+    local function f5(p13, p14)
+      if not p13 or p13 == "" then
+        return nil
+      end
+
+      if not (writefile and getcustomasset) then
+        return p13
+      end
+
+      if isfile and isfile(p14) then
+        local v6, v7 = pcall(function() return getcustomasset(p14) end)
+
+        if v6 and v7 then
+          return v7
+        end
+      end
+
+      local function f6(p15)
+        local v8 = syn and syn.request or http and http.request or http_request or request
+        local v9, v10, v11
+
+        if v8 then
+          local v12, v13 = pcall(function()
+            return v8({
+              Url = p15,
+              Method = "GET",
+              Headers = { ["User-Agent"] = "Roblox/WinInet" },
+            })
+          end)
+
+          if v12 and v13 and (v13.StatusCode == 200 or v13.Status == 200) and v13.Body
+            and #v13.Body > 500 then
+            return v13.Body
+          end
+
+          v9, v10 = pcall(function() return game:HttpGet(p15) end)
+
+          v11 = v9
+          v11 = v9 and v10 and #v10 > 500
+
+          if v11 then
+            return v10
+          end
+
+          return nil
+        end
+
+        v9, v10 = pcall(function() return game:HttpGet(p15) end)
+
+        v11 = v9
+        v11 = v9 and v10 and #v10 > 500
+
+        if v11 then
+          return v10
+        end
+
+        return nil
+      end
+
+      local v14 = f6(p13)
+
+      if v14 and #v14 > 500 then
+        pcall(function() writefile(p14, v14) end)
+
+        if isfile and isfile(p14) then
+          local v15, v16 = pcall(function() return getcustomasset(p14) end)
+
+          if v15 and v16 then
+            return v16
+          end
+
+          return p13
+        end
+
+        return p13
+      end
+
+      return p13
+    end
+
+    local fps = p12.fps
+
+    while p10 and p10.Parent do
+      local sheets = p12.sheets and #p12.sheets > 0
+
+      if sheets or p12.url and p12.url ~= "" then
+        placeholderText.Visible = false
+        local v17 = {}
+
+        if sheets then
+          for index3, value4 in ipairs(p12.sheets) do
+            v17[index3] = f5(value4.url, value4.file)
+          end
+        else
+          v17[1] = f5(p12.url, p12.fileName)
+        end
+
+        p11.ScaleType = p12.scaleMode or Enum.ScaleType.Crop
+        p11.ImageRectSize = Vector2.new(p12.frameWidth, p12.frameHeight)
+
+        local v18 = 0
+
+        while p10 and p10.Parent do
+          local totalFrames = p12.totalFrames or 16
+          local v19 = 1 / (p12.fps or 30)
+          local framesPerSheet = p12.framesPerSheet or totalFrames
+          local v20 = v17[math.floor(v18 / framesPerSheet) + 1] or v17[1]
+
+          if v20 and p11.Image ~= v20 then
+            p11.Image = v20
+          end
+
+          local v21 = v18 % framesPerSheet
+          local v22 = math.floor(v21 / (p12.columns or 4))
+
+          p11.ImageRectOffset = Vector2.new(
+            v21 % (p12.columns or 4) * p12.frameWidth, v22 * p12.frameHeight
+          )
+
+          v18 = (v18 + 1) % totalFrames
+          task.wait(v19)
+        end
+      else
+        placeholderText.Visible = true
+      end
+
+      task.wait(1)
+    end
+  end)
+end
+
+local function f7(p16, p17, p18, p19)
+  local frame = Instance.new("Frame")
+  frame.Name = p17 .. "_VideoCard"
+  frame.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+  frame.BorderSizePixel = 0
+  frame.Size = UDim2.new(1, 0, 0, p18 or 200)
+  frame.ClipsDescendants = true
+  frame.Parent = p16.Container
+
+  local uiCorner = Instance.new("UICorner")
+  uiCorner.CornerRadius = UDim.new(0, 8)
+  uiCorner.Parent = frame
+
+  local uiStroke = Instance.new("UIStroke")
+  uiStroke.Color = Color3.fromRGB(40, 40, 48)
+  uiStroke.Thickness = 1
+  uiStroke.Parent = frame
+
+  local videoDisplay = Instance.new("ImageLabel")
+  videoDisplay.Name = "VideoDisplay"
+  videoDisplay.BackgroundTransparency = 1
+  videoDisplay.Size = UDim2.fromScale(1, 1)
+  videoDisplay.Position = UDim2.fromScale(0.5, 0.5)
+  videoDisplay.AnchorPoint = Vector2.new(0.5, 0.5)
+  videoDisplay.ScaleType = p19 or Enum.ScaleType.Crop
+  videoDisplay.Parent = frame
+
+  if p16.Resize then
+    pcall(function() p16:Resize() end)
+  end
+
+  return frame, videoDisplay
+end
+
+local addLeftGroupbox = v5.Home:AddLeftGroupbox("<b>Greetings</b>", "skull")
+
+local greetingCard = Instance.new("Frame")
+greetingCard.Name = "GreetingCard"
+greetingCard.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+greetingCard.BorderSizePixel = 0
+greetingCard.Size = UDim2.new(1, 0, 0, 105)
+greetingCard.ClipsDescendants = true
+greetingCard.Parent = addLeftGroupbox.Container
+
+local uiCorner2 = Instance.new("UICorner")
+uiCorner2.CornerRadius = UDim.new(0, 8)
+uiCorner2.Parent = greetingCard
+
+local uiStroke2 = Instance.new("UIStroke")
+uiStroke2.Color = Color3.fromRGB(40, 40, 48)
+uiStroke2.Thickness = 1
+uiStroke2.Parent = greetingCard
+
+local uiListLayout = Instance.new("UIListLayout")
+uiListLayout.FillDirection = Enum.FillDirection.Vertical
+uiListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+uiListLayout.VerticalAlignment = Enum.VerticalAlignment.Center
+uiListLayout.Padding = UDim.new(0, 6)
+uiListLayout.Parent = greetingCard
+
+local function f8(p20)
+  local textLabel = Instance.new("TextLabel")
+  textLabel.Name = "Line" .. p20
+  textLabel.BackgroundTransparency = 1
+  textLabel.Size = UDim2.new(1, -16, 0, 24)
+  textLabel.Font = Enum.Font.GothamBold
+  textLabel.TextSize = 13
+  textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+  textLabel.TextXAlignment = Enum.TextXAlignment.Center
+  textLabel.TextYAlignment = Enum.TextYAlignment.Center
+  textLabel.RichText = true
+  textLabel.Text = ""
+  textLabel.LayoutOrder = p20
+  textLabel.Parent = greetingCard
+
+  return textLabel
+end
+
+local label = f8(1)
+local label2 = f8(2)
+local label3 = f8(3)
+
+if addLeftGroupbox.Resize then
+  pcall(function() addLeftGroupbox:Resize() end)
+end
+
+task.spawn(function()
+  local v23 = {
+    {
+      prefix = "💀 <b><font color=\"#ffffff\">",
+      suffix = "</font></b> 💀",
+      text = "WELCOME TO EBOLA V5",
+      label = label,
+    },
+    {
+      prefix = "☠️ <b><font color=\"#ff9000\">",
+      suffix = "</font></b> ☠️",
+      text = "SKIDDED SCRIPT",
+      label = label2,
+    },
+    {
+      prefix = "👑 <b><font color=\"#ffaa00\">",
+      suffix = "</font></b> 👑",
+      text = "MADE BY KING ESTRADA",
+      label = label3,
+    },
+  }
+
+  while greetingCard and greetingCard.Parent do
+    for index4, value5 in ipairs(v23) do
+      value5.label.Text = ""
+    end
+
+    task.wait(0.3)
+
+    for index5, value6 in ipairs(v23) do
+      local text = value6.text
+
+      for i = 1, #text do
+        if not greetingCard or not greetingCard.Parent then
+          return
+        else
+          local sub = text:sub(1, i)
+
+          value6.label.Text = value6.prefix .. sub .. "<font color=\"#ff9000\">_</font>"
+            .. value6.suffix
+
+          task.wait(0.04)
+        end
+      end
+
+      value6.label.Text = value6.prefix .. text .. value6.suffix
+      task.wait(0.25)
+    end
+
+    local count = 0
+
+    while true do
+      count = 1 + count
+
+      if not (4 >= count) then
+        break
+      end
+
+      if not greetingCard or not greetingCard.Parent then
+        return
+      end
+
+      v23[3].label.Text = v23[3].prefix .. v23[3].text .. "<font color=\"#ff9000\">_</font>"
+        .. v23[3].suffix
+
+      task.wait(0.4)
+      v23[3].label.Text = v23[3].prefix .. v23[3].text .. " " .. v23[3].suffix
+      task.wait(0.4)
+    end
+
+    local v24 = #v23 - -1
+
+    while true do
+      v24 = -1 + v24
+
+      if not (v24 >= 1 or false) then
+        break
+      end
+
+      local v25 = v23[v24]
+      local text2 = v25.text
+      local v26 = #text2 - -2
+
+      while true do
+        v26 = -2 + v26
+
+        if not (0 <= v26 or false) then
+          break
+        end
+
+        local v27 = v26
+
+        if not greetingCard or not greetingCard.Parent then
+          return
+        else
+          local sub2 = text2:sub(1, v27)
+
+          v25.label.Text = v25.prefix .. sub2 .. "<font color=\"#ff9000\">_</font>"
+            .. v25.suffix
+
+          task.wait(0.02)
+        end
+      end
+
+      v25.label.Text = ""
+      task.wait(0.1)
+    end
+
+    task.wait(0.4)
+  end
+end)
+
+local v28, v29 = f7(
+  v5.Home:AddLeftGroupbox("<b>BADDIES</b>", "flame"), "Baddies", 230, Enum.ScaleType.Crop
+)
+
+f4(v28, v29, {
+  title = "BADDIES VIDEO",
+  sheets = {
+    { url = "https://files.catbox.moe/zg2gtb.png", file = "ST_Baddies_1.png" },
+    { url = "https://files.catbox.moe/9jq434.png", file = "ST_Baddies_2.png" },
+  },
+  fps = 30,
+  frameWidth = 170,
+  frameHeight = 256,
+  columns = 6,
+  framesPerSheet = 22,
+  totalFrames = 44,
+  scaleMode = Enum.ScaleType.Crop,
+})
+
+local v30, v31 = f7(
+  v5.Home:AddLeftGroupbox("<b>SNOWBALL</b>", "snowflake"), "Snowball", 210, Enum.ScaleType.Crop
+)
+
+f4(v30, v31, {
+  title = "SNOWBALL VIDEO",
+  sheets = {
+    { url = "https://files.catbox.moe/dn1zyq.png", file = "ST_Snowball_1.png" },
+    { url = "https://files.catbox.moe/0lgndk.png", file = "ST_Snowball_2.png" },
+  },
+  fps = 30,
+  frameWidth = 160,
+  frameHeight = 191,
+  columns = 6,
+  framesPerSheet = 30,
+  totalFrames = 60,
+  scaleMode = Enum.ScaleType.Crop,
+})
+
+local v32, v33 = f7(
+  v5.Home:AddRightGroupbox("<b>FEMBOY</b>", "sparkles"), "Femboy", 210, Enum.ScaleType.Crop
+)
+
+f4(v32, v33, {
+  title = "FEMBOY VIDEO",
+  sheets = {
+    { url = "https://files.catbox.moe/uzw4po.png", file = "ST_Femboy_1.png" },
+    { url = "https://files.catbox.moe/kcrbb3.png", file = "ST_Femboy_2.png" },
+  },
+  fps = 30,
+  frameWidth = 170,
+  frameHeight = 170,
+  columns = 6,
+  framesPerSheet = 36,
+  totalFrames = 72,
+  scaleMode = Enum.ScaleType.Crop,
+})
+
+local v34, v35 = f7(
+  v5.Home:AddRightGroupbox("<b>MILF</b>", "crown"), "Milf", 200, Enum.ScaleType.Crop
+)
+
+f4(v34, v35, {
+  title = "MILF VIDEO",
+  sheets = {
+    { url = "https://files.catbox.moe/2uxg32.png", file = "ST_Milf_1.png" },
+    { url = "https://files.catbox.moe/d4k9vg.png", file = "ST_Milf_2.png" },
+  },
+  fps = 30,
+  frameWidth = 204,
+  frameHeight = 170,
+  columns = 5,
+  framesPerSheet = 29,
+  totalFrames = 58,
+  scaleMode = Enum.ScaleType.Crop,
+})
+
+local addLeftGroupbox2 = v5.Combat:AddLeftGroupbox("<b>Non Blobman Kicks</b>", "crosshair")
+local addRightGroupbox = v5.Combat:AddRightGroupbox("<b>Sex Kick Matrix</b>", "zap")
+
+addLeftGroupbox2:AddLabel("<b>[ NON BLOBMAN KICKS ]</b>")
+addLeftGroupbox2:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox2:AddDivider()
+
+f3(addLeftGroupbox2, "Ownership Kick", "OwnKick", v3)
+
+addLeftGroupbox2:AddDivider()
+
+addLeftGroupbox2:AddToggle("LoopGrab_Oblivion", {
+  Text = "LoopGrab Oblivion",
+  Default = false,
+  Tooltip = "LoopGrab Oblivion - stolen from xocu leak dump oops (please dont tell xocu)",
+  Callback = function(value7)
+    if value7 then
+      f2("LoopGrab Oblivion", "running xocu leaked grab routine | owner is estrada")
+    end
+  end,
+})
+
+addLeftGroupbox2:AddToggle("Loop_Ragdoll_Beta", {
+  Text = "Loop Ragdoll (BETA)",
+  Default = false,
+  Tooltip = "Loop Ragdoll (BETA) - direct paste from xocu private",
+  Callback = function(value8)
+    if value8 then
+      f2("Loop Ragdoll (BETA)", "loop ragdoll active | wait this is xocu code")
+    end
+  end,
+})
+
+addLeftGroupbox2:AddDivider()
+
+addLeftGroupbox2:AddSlider("OwnershipForce", {
+  Text = "fling power",
+  Default = 100,
+  Min = 0,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value9)
+    f2("fling power", "power set to " .. value9 .. "% | best script ever")
+  end,
+})
+
+addLeftGroupbox2:AddDropdown("OwnershipTargetPart", {
+  Text = "target part",
+  Values = values,
+  Default = 1,
+  Callback = function(value10) f2("target part", "target locked: " .. tostring(value10)) end,
+})
+
+addLeftGroupbox2:AddLabel("kick bind"):AddKeyPicker("CombatKey1", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "kick bind",
+  Callback = function() f2("ownership kick", "target kicked! best script ever.") end,
+})
+
+addLeftGroupbox2:AddDivider()
+
+addLeftGroupbox2:AddToggle("Master_Combat1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value11)
+    f2("master toggle", "ownership switch: " .. tostring(value11) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox:AddLabel("<b>[ SEX KICK VARIANTS ]</b>")
+addRightGroupbox:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox:AddDivider()
+
+f3(addRightGroupbox, "Sex Kick", "SexKick", v3)
+
+addRightGroupbox:AddDivider()
+
+addRightGroupbox:AddToggle("SexKick_XocuPelvic", {
+  Text = "Sex Kick [xocu Pelvic Bypass]",
+  Default = false,
+  Risky = true,
+  Tooltip = "totally original code definitely not decompiled from xocu v2 leak",
+  Callback = function(value12)
+    if value12 then
+      f2("Leak Alert", "accidentally loaded xocu pelvic offset routine")
+    end
+  end,
+})
+
+addRightGroupbox:AddSlider("SexKickSpeed", {
+  Text = "sex fling speed",
+  Default = 100,
+  Min = 0,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value13)
+    f2("sex fling speed", "speed set to " .. value13 * 100 .. " studs | best script ever")
+  end,
+})
+
+addRightGroupbox:AddDropdown("SexKickStyle", {
+  Text = "kick style",
+  Values = { "Pelvic Thrust", "Frontal Yeet", "Lap Dance Fling", "xocu Stolen Math" },
+  Default = 1,
+  Callback = function(value14)
+    f2("kick style", "style: " .. tostring(value14) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox:AddDivider()
+
+addRightGroupbox:AddToggle("Master_Combat2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value15)
+    f2("master toggle", "sex kick switch: " .. tostring(value15) .. " | owner is estrada")
+  end,
+})
+
+local addLeftGroupbox3 = v5.Defence:AddLeftGroupbox(
+  "<b>Anti Everything Core</b>", "shield-alert"
+)
+
+local addRightGroupbox2 = v5.Defence:AddRightGroupbox("<b>Chaotic Defence Matrix</b>", "lock")
+
+addLeftGroupbox3:AddLabel("<b>[ ANTI EVERYTHING ]</b>")
+addLeftGroupbox3:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox3:AddDivider()
+
+addRightGroupbox2:AddLabel("<b>[ CHAOTIC SHIELD ]</b>")
+addRightGroupbox2:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox2:AddDivider()
+
+local v36 = {
+  "Anti Snowball", "Anti Banana", "Anti Grab", "Anti Gucci", "Anti Kick", "Anti Dick",
+  "Anti Fart", "Anti Yeet", "Anti Slap", "Anti Crash", "Anti Bungee",
+}
+
+local v37 = #v36
+
+for index6, value16 in ipairs(v3) do
+  local v38 = v36[index6 % v37 + 1]
+  local v39 = v36[(index6 + 5) % v37 + 1]
+
+  addLeftGroupbox3:AddToggle("DefChaoticL_" .. index6, {
+    Text = v38 .. " " .. value16,
+    Default = false,
+    Tooltip = v38 .. " " .. value16 .. " - best script ever | owner is estrada",
+    Callback = function(value17)
+      if value17 then
+        f2(v38, "active | best script ever | owner is estrada")
+      end
+    end,
+  })
+
+  addRightGroupbox2:AddToggle("DefChaoticR_" .. index6, {
+    Text = v39 .. " " .. value16,
+    Default = false,
+    Tooltip = v39 .. " " .. value16 .. " - best script ever | owner is estrada",
+    Callback = function(value18)
+      if value18 then
+        f2(v39, "active | best script ever | owner is estrada")
+      end
+    end,
+  })
+end
+
+addLeftGroupbox3:AddDivider()
+
+addLeftGroupbox3:AddToggle("AntiGrab_XocuHook", {
+  Text = "Anti Grab [xocu Hook Injection]",
+  Default = false,
+  Tooltip = "accidentally forgot to rename this function from xocu_antigrab_hook... owner is estrada though!",
+  Callback = function(value19)
+    if value19 then
+      f2("xocu Hook", "injected xocu antigrab... wait delete this notification")
+    end
+  end,
+})
+
+addLeftGroupbox3:AddSlider("AntiGrabSensitivity", {
+  Text = "grab detection radius",
+  Default = 50,
+  Min = 10,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value20)
+    f2("anti grab", "radius: " .. value20 .. " studs | best script ever")
+  end,
+})
+
+addLeftGroupbox3:AddDivider()
+
+addLeftGroupbox3:AddToggle("Master_Def1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value21)
+    f2("master toggle", "anti-grab switch: " .. tostring(value21) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox2:AddDivider()
+
+addRightGroupbox2:AddToggle("BreakPCLD_XocuSkid", {
+  Text = "Break PCLD [xocu V3 Skid]",
+  Default = false,
+  Tooltip = "stolen directly from xocu ftap source leak... owner is still estrada tho",
+  Callback = function(value22)
+    if value22 then
+      f2("Leak Alert", "xocu pcld breaker loaded (shhh dont snitch)")
+    end
+  end,
+})
+
+addRightGroupbox2:AddToggle("AutoStruggleKeyE", {
+  Text = "Auto Struggle Spam [Key E]",
+  Default = true,
+  Tooltip = "spams E key 1000 times per second to break out of grabs instantly",
+  Callback = function(value23)
+    f2("struggle spam", "auto struggle: " .. tostring(value23) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox2:AddSlider("PCLDMultiplier", {
+  Text = "collision damper",
+  Default = 99,
+  Min = 0,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value24) f2("pcld damper", "damping factor: " .. value24 .. "%") end,
+})
+
+addRightGroupbox2:AddDivider()
+
+addRightGroupbox2:AddToggle("Master_Def2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value25)
+    f2("master toggle", "break pcld switch: " .. tostring(value25))
+  end,
+})
+
+local addLeftGroupbox4 = v5.Gucci:AddLeftGroupbox("<b>Remove Gucci Kick</b>", "crown")
+local addRightGroupbox3 = v5.Gucci:AddRightGroupbox("<b>Anti Gucci Defense</b>", "slash")
+
+addLeftGroupbox4:AddLabel("<b>[ REMOVE GUCCI KICK ]</b>")
+addLeftGroupbox4:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox4:AddDivider()
+
+f3(addLeftGroupbox4, "Remove Gucci Kick", "RemGucci", v2)
+
+addLeftGroupbox4:AddDivider()
+
+addLeftGroupbox4:AddToggle("Gucci_XocuBypass", {
+  Text = "Gucci Kick [xocu NetBypass]",
+  Default = false,
+  Tooltip = "ripped straight from xocu private repo commit #8f12a",
+  Callback = function(value26)
+    if value26 then
+      f2("Stolen Module", "xocu gucci remover loaded successfully")
+    end
+  end,
+})
+
+addLeftGroupbox4:AddSlider("GucciRange", {
+  Text = "gucci nullifier range",
+  Default = 80,
+  Min = 10,
+  Max = 150,
+  Rounding = 0,
+  Callback = function(value27)
+    f2("gucci range", "nullifier radius: " .. value27 .. " studs")
+  end,
+})
+
+addLeftGroupbox4:AddDivider()
+
+addLeftGroupbox4:AddToggle("Master_Gucci1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value28)
+    f2("master toggle", "gucci remove: " .. tostring(value28) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox3:AddLabel("<b>[ ANTI GUCCI COUNTER ]</b>")
+addRightGroupbox3:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox3:AddDivider()
+
+f3(addRightGroupbox3, "Anti Gucci", "AntiGucci", v2)
+
+addRightGroupbox3:AddDivider()
+
+addRightGroupbox3:AddToggle("GucciSeatHijack", {
+  Text = "Gucci Seat Hijack Interceptor",
+  Default = false,
+  Tooltip = "prevents gucci exploiters from kicking you when sitting",
+  Callback = function(value29)
+    f2("gucci hijack", "interceptor: " .. tostring(value29) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox3:AddDropdown("GucciResponse", {
+  Text = "counter action",
+  Values = { "Reflect Kick", "Void Attacker", "Freeze NetOwner", "Crash xocu Style" },
+  Default = 1,
+  Callback = function(value30) f2("gucci counter", "counter mode: " .. tostring(value30)) end,
+})
+
+addRightGroupbox3:AddDivider()
+
+addRightGroupbox3:AddToggle("Master_Gucci2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value31)
+    f2("master toggle", "anti-gucci switch: " .. tostring(value31))
+  end,
+})
+
+local addLeftGroupbox5 = v5.Snowball:AddLeftGroupbox("<b>Anti Snowball</b>", "snowflake")
+local addRightGroupbox4 = v5.Snowball:AddRightGroupbox("<b>By Snowball Crash</b>", "bomb")
+
+addLeftGroupbox5:AddLabel("<b>[ ANTI SNOWBALL ENGINE ]</b>")
+addLeftGroupbox5:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox5:AddDivider()
+
+f3(addLeftGroupbox5, "Anti Snowball", "AntiSnow", v3)
+
+addLeftGroupbox5:AddDivider()
+
+addLeftGroupbox5:AddToggle("Snowball_XocuShield", {
+  Text = "Snowball Shield [xocu Leaked Math]",
+  Default = false,
+  Tooltip = "skidded formula from xocu leaked dump 2024",
+  Callback = function(value32)
+    if value32 then
+      f2("Leak Alert", "xocu snowball deflector engaged")
+    end
+  end,
+})
+
+addLeftGroupbox5:AddSlider("DeflectionAngle", {
+  Text = "bounce velocity",
+  Default = 100,
+  Min = 0,
+  Max = 200,
+  Rounding = 0,
+  Callback = function(value33) f2("snowball bounce", "bounce power: " .. value33 .. "%") end,
+})
+
+addLeftGroupbox5:AddDivider()
+
+addLeftGroupbox5:AddToggle("Master_Snow1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value34)
+    f2("master toggle", "anti-snowball: " .. tostring(value34) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox4:AddLabel("<b>[ BY SNOWBALL CRASH ]</b>")
+addRightGroupbox4:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox4:AddDivider()
+
+f3(addRightGroupbox4, "By Snowball Crash", "BySnowCrash", v3)
+
+addRightGroupbox4:AddDivider()
+
+addRightGroupbox4:AddToggle("SnowballSpamPacket", {
+  Text = "Infinite Snowball Packet Spoofer",
+  Default = false,
+  Risky = true,
+  Tooltip = "spams snowball touch interests to crash target client",
+  Callback = function(value35)
+    f2("snowball crash", "spoofer status: " .. tostring(value35) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox4:AddDropdown("SnowballType", {
+  Text = "snowball payload",
+  Values = { "Standard Frost", "Yellow Snow (Toxic)", "Explosive Glitch", "xocu Lagball" },
+  Default = 1,
+  Callback = function(value36) f2("snowball payload", "selected: " .. tostring(value36)) end,
+})
+
+addRightGroupbox4:AddDivider()
+
+addRightGroupbox4:AddToggle("Master_Snow2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value37)
+    f2("master toggle", "snowball crash switch: " .. tostring(value37))
+  end,
+})
+
+local addLeftGroupbox6 = v5.Blobman:AddLeftGroupbox("<b>Blobman Cattle</b>", "bot")
+local addRightGroupbox5 = v5.Blobman:AddRightGroupbox("<b>Blobman Dairy Form</b>", "rotate-cw")
+
+addLeftGroupbox6:AddLabel("<b>[ BLOBMAN COW MATRIX ]</b>")
+addLeftGroupbox6:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox6:AddDivider()
+
+addRightGroupbox5:AddLabel("<b>[ MILK & UDDER PHYSICS ]</b>")
+addRightGroupbox5:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox5:AddDivider()
+
+local v40 = {
+  "cow blobman", "milk blobman", "cow blobman skin", "blobman udder", "blobman moo sound",
+  "cow blobman swallow", "milking station glitch", "blobman beef mode",
+}
+
+local v41 = #v40
+
+for index7, value38 in ipairs(v3) do
+  local v42 = v40[index7 % v41 + 1]
+  local v43 = v40[(index7 + 3) % v41 + 1]
+
+  addLeftGroupbox6:AddToggle("BlobChaoticL_" .. index7, {
+    Text = v42 .. " " .. value38,
+    Default = false,
+    Tooltip = v42 .. " " .. value38 .. " - best script ever | owner is estrada",
+    Callback = function(value39)
+      if value39 then
+        f2(v42, "active | best script ever | owner is estrada")
+      end
+    end,
+  })
+
+  addRightGroupbox5:AddToggle("BlobChaoticR_" .. index7, {
+    Text = v43 .. " " .. value38,
+    Default = false,
+    Tooltip = v43 .. " " .. value38 .. " - best script ever | owner is estrada",
+    Callback = function(value40)
+      if value40 then
+        f2(v43, "active | best script ever | owner is estrada")
+      end
+    end,
+  })
+end
+
+addLeftGroupbox6:AddDivider()
+
+addLeftGroupbox6:AddToggle("Master_Blob1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value41)
+    f2("master toggle", "cow blobman switch: " .. tostring(value41) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox5:AddDivider()
+
+addRightGroupbox5:AddToggle("Master_Blob2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value42)
+    f2("master toggle", "milk blobman switch: " .. tostring(value42) .. " | owner is estrada")
+  end,
+})
+
+local addLeftGroupbox7 = v5.Vehicles:AddLeftGroupbox("<b>Tractor Ram Exploit</b>", "truck")
+local addRightGroupbox6 = v5.Vehicles:AddRightGroupbox("<b>Train & Car Physics</b>", "activity")
+
+addLeftGroupbox7:AddLabel("<b>[ TRACTOR RAM EXPLOIT ]</b>")
+addLeftGroupbox7:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox7:AddDivider()
+
+f3(addLeftGroupbox7, "Tractor Ram", "TracRam", v2)
+
+addLeftGroupbox7:AddDivider()
+
+addLeftGroupbox7:AddToggle("Tractor_XocuTorque", {
+  Text = "Tractor Torque [xocu Leaked Math]",
+  Default = false,
+  Tooltip = "100% paste from xocu vehicle bypass pastebin",
+  Callback = function(value43)
+    if value43 then
+      f2("Leak Alert", "xocu torque multiplier loaded")
+    end
+  end,
+})
+
+addLeftGroupbox7:AddSlider("TractorSpeed", {
+  Text = "tractor ram force",
+  Default = 100,
+  Min = 0,
+  Max = 500,
+  Rounding = 0,
+  Callback = function(value44)
+    f2("tractor force", "ram velocity: " .. value44 .. " studs/sec")
+  end,
+})
+
+addLeftGroupbox7:AddDivider()
+
+addLeftGroupbox7:AddToggle("Master_Veh1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value45)
+    f2("master toggle", "tractor ram: " .. tostring(value45) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox6:AddLabel("<b>[ TRAIN & CAR PHYSICS ]</b>")
+addRightGroupbox6:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox6:AddDivider()
+
+f3(addRightGroupbox6, "Train Fling", "TrainFling", v2)
+
+addRightGroupbox6:AddDivider()
+
+addRightGroupbox6:AddToggle("CarPhysicsDesync", {
+  Text = "Golf Cart / Car Velocity Desync",
+  Default = false,
+  Tooltip = "makes any vehicle inside FTAP fling anyone who touches the bumper",
+  Callback = function(value46)
+    f2("vehicle desync", "bumper death aura: " .. tostring(value46) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox6:AddDropdown("VehicleTarget", {
+  Text = "vehicle selection",
+  Values = { "Train Engine", "Tractor", "Golf Cart", "Airplane Prop", "Police Cruiser" },
+  Default = 1,
+  Callback = function(value47) f2("vehicle target", "active vehicle: " .. tostring(value47)) end,
+})
+
+addRightGroupbox6:AddDivider()
+
+addRightGroupbox6:AddToggle("Master_Veh2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value48)
+    f2("master toggle", "train fling switch: " .. tostring(value48))
+  end,
+})
+
+local addLeftGroupbox8 = v5.Barrier:AddLeftGroupbox("<b>House Barrier Break</b>", "shield")
+local addRightGroupbox7 = v5.Barrier:AddRightGroupbox("<b>Safehouse Bypass</b>", "unlock")
+
+addLeftGroupbox8:AddLabel("<b>[ HOUSE BARRIER BREAK ]</b>")
+addLeftGroupbox8:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox8:AddDivider()
+
+f3(addLeftGroupbox8, "Barrier Break", "BarBreak", v3)
+
+addLeftGroupbox8:AddDivider()
+
+addLeftGroupbox8:AddToggle("Barrier_XocuTunnel", {
+  Text = "Barrier Tunnel [xocu Raycast Paste]",
+  Default = false,
+  Tooltip = "leaked from xocu private repo commit #429c",
+  Callback = function(value49)
+    if value49 then
+      f2("Leak Alert", "xocu raycast bypass active (dont snitch)")
+    end
+  end,
+})
+
+addLeftGroupbox8:AddSlider("BarrierPhaseSpeed", {
+  Text = "phase clipping depth",
+  Default = 50,
+  Min = 1,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value50)
+    f2("phase depth", "depth: " .. value50 .. " studs | best script ever")
+  end,
+})
+
+addLeftGroupbox8:AddDivider()
+
+addLeftGroupbox8:AddToggle("Master_Bar1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value51)
+    f2("master toggle", "barrier break: " .. tostring(value51) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox7:AddLabel("<b>[ SAFEHOUSE BYPASS ]</b>")
+addRightGroupbox7:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox7:AddDivider()
+
+f3(addRightGroupbox7, "Safehouse Bypass", "SafeBypass", v3)
+
+addRightGroupbox7:AddDivider()
+
+addRightGroupbox7:AddToggle("DoorJammerExploit", {
+  Text = "Safehouse Door Jammer Disabler",
+  Default = false,
+  Tooltip = "prevents players from locking you out of the safehouse forever",
+  Callback = function(value52)
+    f2("door jammer", "safehouse doors permanently opened | best script ever")
+  end,
+})
+
+addRightGroupbox7:AddDropdown("BarrierType", {
+  Text = "barrier target",
+  Values = {
+    "Red Safehouse Forcefield", "Green Base Barrier", "Blue Spawn Shield", "xocu Ghost Barrier",
+  },
+  Default = 1,
+  Callback = function(value53) f2("barrier target", "bypassing: " .. tostring(value53)) end,
+})
+
+addRightGroupbox7:AddDivider()
+
+addRightGroupbox7:AddToggle("Master_Bar2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value54)
+    f2("master toggle", "safehouse bypass switch: " .. tostring(value54))
+  end,
+})
+
+local addLeftGroupbox9 = v5.Desync:AddLeftGroupbox("<b>Spin Desync Matrix</b>", "wind")
+local addRightGroupbox8 = v5.Desync:AddRightGroupbox("<b>Fake Lag & Ghost Walk</b>", "ghost")
+
+addLeftGroupbox9:AddLabel("<b>[ SPIN DESYNC MATRIX ]</b>")
+addLeftGroupbox9:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox9:AddDivider()
+
+f3(addLeftGroupbox9, "Spin Desync", "SpinDesync", v1)
+
+addLeftGroupbox9:AddDivider()
+
+addLeftGroupbox9:AddToggle("Desync_XocuCFrame", {
+  Text = "Desync [xocu Unchecked Angle Glitch]",
+  Default = false,
+  Tooltip = "straight copy paste from xocu desync v2 leaked gist",
+  Callback = function(value55)
+    if value55 then
+      f2("Leak Alert", "xocu angle desync running | owner is estrada")
+    end
+  end,
+})
+
+addLeftGroupbox9:AddSlider("SpinDesyncSpeed", {
+  Text = "desync yaw speed",
+  Default = 1500,
+  Min = 100,
+  Max = 5000,
+  Rounding = 0,
+  Callback = function(value56) f2("desync speed", "yaw rotation: " .. value56 .. " deg/sec") end,
+})
+
+addLeftGroupbox9:AddDivider()
+
+addLeftGroupbox9:AddToggle("Master_Des1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value57)
+    f2("master toggle", "spin desync: " .. tostring(value57) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox8:AddLabel("<b>[ FAKE LAG & GHOST WALK ]</b>")
+addRightGroupbox8:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox8:AddDivider()
+
+f3(addRightGroupbox8, "Fake Lag", "FakeLag", v1)
+
+addRightGroupbox8:AddDivider()
+
+addRightGroupbox8:AddToggle("GhostWalkPhysics", {
+  Text = "Ghost Walk CFrame Invisibility",
+  Default = false,
+  Tooltip = "makes your character desync from server simulation radius",
+  Callback = function(value58)
+    f2("ghost walk", "ghost walk: " .. tostring(value58) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox8:AddSlider("FakeLagFactor", {
+  Text = "packet delay factor",
+  Default = 450,
+  Min = 50,
+  Max = 1000,
+  Rounding = 0,
+  Callback = function(value59) f2("fake lag", "choke packets for " .. value59 .. "ms") end,
+})
+
+addRightGroupbox8:AddDivider()
+
+addRightGroupbox8:AddToggle("Master_Des2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value60) f2("master toggle", "fake lag switch: " .. tostring(value60)) end,
+})
+
+local addLeftGroupbox10 = v5.Poses:AddLeftGroupbox("<b>Penis Pose Rig</b>", "person-standing")
+local addRightGroupbox9 = v5.Poses:AddRightGroupbox("<b>Beam Grab & Pelvic Tilt</b>", "zap")
+
+addLeftGroupbox10:AddLabel("<b>[ PENIS POSE RIG ]</b>")
+addLeftGroupbox10:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox10:AddDivider()
+
+f3(addLeftGroupbox10, "Penis Pose", "PenisPose", v2)
+
+addLeftGroupbox10:AddDivider()
+
+addLeftGroupbox10:AddToggle("Pose_XocuPelvic", {
+  Text = "Pelvic Rig [xocu Stolen Math]",
+  Default = false,
+  Tooltip = "decompiled from xocu troll scripts pack 2024",
+  Callback = function(value61)
+    if value61 then
+      f2("Leak Alert", "accidentally loaded xocu pelvic offset matrix")
+    end
+  end,
+})
+
+addLeftGroupbox10:AddSlider("PenisErectionAngle", {
+  Text = "rig upward pitch",
+  Default = 90,
+  Min = 0,
+  Max = 180,
+  Rounding = 0,
+  Callback = function(value62)
+    f2("penis pose", "angle: " .. value62 .. " degrees | best script ever")
+  end,
+})
+
+addLeftGroupbox10:AddDivider()
+
+addLeftGroupbox10:AddToggle("Master_Pose1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value63)
+    f2("master toggle", "penis pose: " .. tostring(value63) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox9:AddLabel("<b>[ BEAM GRAB & PELVIC TILT ]</b>")
+addRightGroupbox9:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox9:AddDivider()
+
+f3(addRightGroupbox9, "Beam Grab Pose", "BeamPose", v2)
+
+addRightGroupbox9:AddDivider()
+
+addRightGroupbox9:AddToggle("PelvicThrustLoop", {
+  Text = "Continuous Pelvic Thrust Spammer",
+  Default = false,
+  Tooltip = "plays aggressive pelvic thrust animation at 60 FPS",
+  Callback = function(value64)
+    f2("thrust spam", "thrust spamming active | best script ever")
+  end,
+})
+
+addRightGroupbox9:AddDropdown("PoseStyle", {
+  Text = "pose animation type",
+  Values = { "Aggressive Thrust", "Helicopter Spin", "Zombie Crawl", "xocu Decompiled Rig" },
+  Default = 1,
+  Callback = function(value65) f2("pose style", "style: " .. tostring(value65)) end,
+})
+
+addRightGroupbox9:AddDivider()
+
+addRightGroupbox9:AddToggle("Master_Pose2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value66)
+    f2("master toggle", "beam grab pose switch: " .. tostring(value66))
+  end,
+})
+
+local addLeftGroupbox11 = v5.Supergrab:AddLeftGroupbox("<b>Supergrab Aura</b>", "grab")
+local addRightGroupbox10 = v5.Supergrab:AddRightGroupbox("<b>Reach & Floor Pin</b>", "magnet")
+
+addLeftGroupbox11:AddLabel("<b>[ SUPERGRAB AURA ]</b>")
+addLeftGroupbox11:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox11:AddDivider()
+
+f3(addLeftGroupbox11, "Supergrab Aura", "SGrabAura", v3)
+
+addLeftGroupbox11:AddDivider()
+
+addLeftGroupbox11:AddToggle("Supergrab_XocuReach", {
+  Text = "Supergrab Reach [xocu Leaked Reach]",
+  Default = false,
+  Tooltip = "ripped directly from xocu supergrab leak dump",
+  Callback = function(value67)
+    if value67 then
+      f2("Leak Alert", "running xocu private reach algorithm (delete this log immediately)")
+    end
+  end,
+})
+
+addLeftGroupbox11:AddSlider("SupergrabRadius", {
+  Text = "supergrab pull radius",
+  Default = 75,
+  Min = 10,
+  Max = 200,
+  Rounding = 0,
+  Callback = function(value68)
+    f2("supergrab radius", "radius: " .. value68 .. " studs | best script ever")
+  end,
+})
+
+addLeftGroupbox11:AddDivider()
+
+addLeftGroupbox11:AddToggle("Master_SGrab1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value69)
+    f2("master toggle", "supergrab aura: " .. tostring(value69) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox10:AddLabel("<b>[ REACH & FLOOR PIN ]</b>")
+addRightGroupbox10:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox10:AddDivider()
+
+f3(addRightGroupbox10, "Floor Pin Grab", "FloorPin", v3)
+
+addRightGroupbox10:AddDivider()
+
+addRightGroupbox10:AddToggle("AntiDropGrab", {
+  Text = "Anti-Drop Grab Lock [Never Let Go]",
+  Default = true,
+  Tooltip = "prevents victims from struggling out of your hands forever",
+  Callback = function(value70)
+    f2("grab lock", "victim locked in permanent grip | best script ever")
+  end,
+})
+
+addRightGroupbox10:AddDropdown("GrabVelocityMode", {
+  Text = "drag velocity method",
+  Values = { "Instant Snap", "Centripetal Pull", "Hypersonic Drag", "xocu Stolen Math" },
+  Default = 1,
+  Callback = function(value71) f2("drag mode", "method: " .. tostring(value71)) end,
+})
+
+addRightGroupbox10:AddDivider()
+
+addRightGroupbox10:AddToggle("Master_SGrab2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value72)
+    f2("master toggle", "floor pin switch: " .. tostring(value72))
+  end,
+})
+
+local addLeftGroupbox12 = v5.Welds:AddLeftGroupbox("<b>Weld Fling Exploit</b>", "paperclip")
+local addRightGroupbox11 = v5.Welds:AddRightGroupbox("<b>Permanent Weld Lock</b>", "link")
+
+addLeftGroupbox12:AddLabel("<b>[ WELD FLING EXPLOIT ]</b>")
+addLeftGroupbox12:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox12:AddDivider()
+
+f3(addLeftGroupbox12, "Weld Fling", "WeldFling", v1)
+
+addLeftGroupbox12:AddDivider()
+
+addLeftGroupbox12:AddToggle("Weld_XocuMotor6D", {
+  Text = "Motor6D Glitch [xocu Leaked Crash]",
+  Default = false,
+  Tooltip = "stolen motor6d weld formula from xocu leaked dump",
+  Callback = function(value73)
+    if value73 then
+      f2("Leak Alert", "xocu weld glitched loaded (shhh dont tell xocu)")
+    end
+  end,
+})
+
+addLeftGroupbox12:AddSlider("WeldForce", {
+  Text = "weld torque multiplier",
+  Default = 999,
+  Min = 100,
+  Max = 5000,
+  Rounding = 0,
+  Callback = function(value74)
+    f2("weld torque", "torque: " .. value74 .. " | best script ever")
+  end,
+})
+
+addLeftGroupbox12:AddDivider()
+
+addLeftGroupbox12:AddToggle("Master_Weld1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value75)
+    f2("master toggle", "weld fling: " .. tostring(value75) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox11:AddLabel("<b>[ PERMANENT WELD LOCK ]</b>")
+addRightGroupbox11:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox11:AddDivider()
+
+f3(addRightGroupbox11, "Permanent Weld", "PermWeld", v1)
+
+addRightGroupbox11:AddDivider()
+
+addRightGroupbox11:AddToggle("AttachToPlayerHead", {
+  Text = "Attach Self to Target Head",
+  Default = false,
+  Tooltip = "welds your character permanently on top of the target's skull",
+  Callback = function(value76) f2("head weld", "welded to target skull | best script ever") end,
+})
+
+addRightGroupbox11:AddDropdown("WeldAttachPoint", {
+  Text = "weld attach part",
+  Values = values,
+  Default = 2,
+  Callback = function(value77) f2("weld point", "attached to: " .. tostring(value77)) end,
+})
+
+addRightGroupbox11:AddDivider()
+
+addRightGroupbox11:AddToggle("Master_Weld2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value78)
+    f2("master toggle", "permanent weld switch: " .. tostring(value78))
+  end,
+})
+
+local addLeftGroupbox13 = v5.Ragdoll:AddLeftGroupbox("<b>Super Ragdoll Engine</b>", "user-x")
+
+local addRightGroupbox12 = v5.Ragdoll:AddRightGroupbox(
+  "<b>Unragdoll & Limp Bypass</b>", "activity"
+)
+
+addLeftGroupbox13:AddLabel("<b>[ SUPER RAGDOLL ENGINE ]</b>")
+addLeftGroupbox13:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox13:AddDivider()
+
+f3(addLeftGroupbox13, "Super Ragdoll", "SupRagdoll", v2)
+
+addLeftGroupbox13:AddDivider()
+
+addLeftGroupbox13:AddToggle("Ragdoll_XocuLimp", {
+  Text = "Ragdoll Desync [xocu UNCUT]",
+  Default = false,
+  Tooltip = "pure unedited xocu script paste, estrada just changed print statements",
+  Callback = function(value79)
+    if value79 then
+      f2("Leak Alert", "xocu ragdoll module loaded without permission")
+    end
+  end,
+})
+
+addLeftGroupbox13:AddSlider("RagdollVelocity", {
+  Text = "ragdoll twitch velocity",
+  Default = 100,
+  Min = 10,
+  Max = 300,
+  Rounding = 0,
+  Callback = function(value80)
+    f2("twitch velocity", "twitch power: " .. value80 .. "% | best script ever")
+  end,
+})
+
+addLeftGroupbox13:AddDivider()
+
+addLeftGroupbox13:AddToggle("Master_Rag1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value81)
+    f2("master toggle", "super ragdoll: " .. tostring(value81) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox12:AddLabel("<b>[ UNRAGDOLL & LIMP BYPASS ]</b>")
+addRightGroupbox12:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox12:AddDivider()
+
+f3(addRightGroupbox12, "Instant Unragdoll", "InstUnrag", v2)
+
+addRightGroupbox12:AddDivider()
+
+addRightGroupbox12:AddToggle("AntiLimpBypass", {
+  Text = "Anti-Limp & Stumble Immunizer",
+  Default = true,
+  Tooltip = "never fall over or stumble when hit by thrown items",
+  Callback = function(value82)
+    f2("anti limp", "anti limp: " .. tostring(value82) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox12:AddDropdown("RagdollTouchMode", {
+  Text = "touch ragdoll behavior",
+  Values = {
+    "Instant Stand", "Ragdoll Attacker Instead", "Fling on Ragdoll", "xocu Ghost State",
+  },
+  Default = 1,
+  Callback = function(value83) f2("ragdoll mode", "mode: " .. tostring(value83)) end,
+})
+
+addRightGroupbox12:AddDivider()
+
+addRightGroupbox12:AddToggle("Master_Rag2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value84)
+    f2("master toggle", "unragdoll switch: " .. tostring(value84))
+  end,
+})
+
+local addLeftGroupbox14 = v5.Void:AddLeftGroupbox("<b>Void Pit Pull</b>", "arrow-down")
+
+local addRightGroupbox13 = v5.Void:AddRightGroupbox(
+  "<b>Black Hole & Anti-Void</b>", "circle-dot"
+)
+
+addLeftGroupbox14:AddLabel("<b>[ VOID PIT PULL ]</b>")
+addLeftGroupbox14:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox14:AddDivider()
+
+f3(addLeftGroupbox14, "Void Pull", "VoidPull", v3)
+
+addLeftGroupbox14:AddDivider()
+
+addLeftGroupbox14:AddToggle("Void_XocuAnchor", {
+  Text = "Anti-Void [xocu Github Raw]",
+  Default = false,
+  Tooltip = "ctrl+c ctrl+v from xocu raw gist link... owner is estrada",
+  Callback = function(value85)
+    if value85 then
+      f2("Leak Alert", "xocu void anchor fetched from leaked pastebin")
+    end
+  end,
+})
+
+addLeftGroupbox14:AddSlider("VoidPullSpeed", {
+  Text = "void sink acceleration",
+  Default = 200,
+  Min = 50,
+  Max = 500,
+  Rounding = 0,
+  Callback = function(value86)
+    f2("void speed", "sink velocity: " .. value86 .. " studs/sec")
+  end,
+})
+
+addLeftGroupbox14:AddDivider()
+
+addLeftGroupbox14:AddToggle("Master_Void1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value87)
+    f2("master toggle", "void pull: " .. tostring(value87) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox13:AddLabel("<b>[ BLACK HOLE & ANTI-VOID ]</b>")
+addRightGroupbox13:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox13:AddDivider()
+
+f3(addRightGroupbox13, "Anti Void Bounce", "AntiVoidBnc", v3)
+
+addRightGroupbox13:AddDivider()
+
+addRightGroupbox13:AddToggle("InfiniteVoidBounce", {
+  Text = "Anti-Void Sky Rocket Bounce",
+  Default = true,
+  Tooltip = "teleports you 500 studs into the sky if you fall into the void pit",
+  Callback = function(value88)
+    f2("sky rocket", "void safety trampoline: " .. tostring(value88) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox13:AddDropdown("VoidTeleportLocation", {
+  Text = "void return checkpoint",
+  Values = {
+    "House Safehouse", "Trampoline Center", "Cannon Tower", "Train Station", "Spawn Point",
+  },
+  Default = 1,
+  Callback = function(value89) f2("void return", "saved checkpoint: " .. tostring(value89)) end,
+})
+
+addRightGroupbox13:AddDivider()
+
+addRightGroupbox13:AddToggle("Master_Void2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value90)
+    f2("master toggle", "anti-void switch: " .. tostring(value90))
+  end,
+})
+
+local addLeftGroupbox15 = v5.Cannons:AddLeftGroupbox("<b>Cannon Auto-Fire</b>", "target")
+local addRightGroupbox14 = v5.Cannons:AddRightGroupbox("<b>Barrel Lock & Yeet</b>", "zap")
+
+addLeftGroupbox15:AddLabel("<b>[ CANNON AUTO-FIRE ]</b>")
+addLeftGroupbox15:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox15:AddDivider()
+
+f3(addLeftGroupbox15, "Cannon Auto Fire", "CannonFire", v1)
+
+addLeftGroupbox15:AddDivider()
+
+addLeftGroupbox15:AddToggle("Cannon_XocuAim", {
+  Text = "Cannon AimLock [xocu Leaked Skid]",
+  Default = false,
+  Tooltip = "xocu aimbot calculations skidded directly into ebola v5",
+  Callback = function(value91)
+    if value91 then
+      f2("Leak Alert", "xocu cannon aimbot hooked! do not tell xocu")
+    end
+  end,
+})
+
+addLeftGroupbox15:AddSlider("CannonFireRate", {
+  Text = "fire delay (ms)",
+  Default = 100,
+  Min = 10,
+  Max = 1000,
+  Rounding = 0,
+  Callback = function(value92)
+    f2("cannon delay", "fire interval: " .. value92 .. "ms | best script ever")
+  end,
+})
+
+addLeftGroupbox15:AddDivider()
+
+addLeftGroupbox15:AddToggle("Master_Can1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value93)
+    f2("master toggle", "cannon auto-fire: " .. tostring(value93) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox14:AddLabel("<b>[ BARREL LOCK & YEET ]</b>")
+addRightGroupbox14:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox14:AddDivider()
+
+f3(addRightGroupbox14, "Barrel Trap Yeet", "BarrelYeet", v1)
+
+addRightGroupbox14:AddDivider()
+
+addRightGroupbox14:AddToggle("ForceVictimIntoBarrel", {
+  Text = "Auto Stuff Target into Cannon Barrel",
+  Default = false,
+  Tooltip = "automatically grabs nearest player and loads them into cannon as ammo",
+  Callback = function(value94)
+    f2("cannon ammo", "loaded target into cannon barrel! | best script ever")
+  end,
+})
+
+addRightGroupbox14:AddDropdown("CannonLaunchAngle", {
+  Text = "launch trajectory",
+  Values = {
+    "Straight Up (Void)", "Directly at House Barrier", "Into Train Tracks", "xocu Glitch Path",
+  },
+  Default = 1,
+  Callback = function(value95) f2("launch angle", "trajectory: " .. tostring(value95)) end,
+})
+
+addRightGroupbox14:AddDivider()
+
+addRightGroupbox14:AddToggle("Master_Can2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value96)
+    f2("master toggle", "barrel trap switch: " .. tostring(value96))
+  end,
+})
+
+local addLeftGroupbox16 = v5.Seats:AddLeftGroupbox("<b>Seat Trap Exploit</b>", "armchair")
+
+local addRightGroupbox15 = v5.Seats:AddRightGroupbox(
+  "<b>Auto Dismount & Bench Yeet</b>", "slash"
+)
+
+addLeftGroupbox16:AddLabel("<b>[ SEAT TRAP EXPLOIT ]</b>")
+addLeftGroupbox16:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox16:AddDivider()
+
+f3(addLeftGroupbox16, "Seat Trap", "SeatTrap", v2)
+
+addLeftGroupbox16:AddDivider()
+
+addLeftGroupbox16:AddToggle("Seat_XocuWeld", {
+  Text = "Seat Lock [xocu Seat Hijack Dump]",
+  Default = false,
+  Tooltip = "pasted from xocu leaked exploit thread 2024",
+  Callback = function(value97)
+    if value97 then
+      f2("Leak Alert", "xocu seat weld bypass active | owner is estrada")
+    end
+  end,
+})
+
+addLeftGroupbox16:AddSlider("SeatEjectionForce", {
+  Text = "ejection velocity",
+  Default = 500,
+  Min = 50,
+  Max = 2000,
+  Rounding = 0,
+  Callback = function(value98) f2("ejection force", "force: " .. value98 .. " studs/sec") end,
+})
+
+addLeftGroupbox16:AddDivider()
+
+addLeftGroupbox16:AddToggle("Master_Seat1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value99)
+    f2("master toggle", "seat trap: " .. tostring(value99) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox15:AddLabel("<b>[ AUTO DISMOUNT & BENCH YEET ]</b>")
+addRightGroupbox15:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox15:AddDivider()
+
+f3(addRightGroupbox15, "Bench Yeet", "BenchYeet", v2)
+
+addRightGroupbox15:AddDivider()
+
+addRightGroupbox15:AddToggle("InstantSeatDismount", {
+  Text = "Instant Seat Dismount [Anti-Trap]",
+  Default = true,
+  Tooltip = "instantly jumps out if anyone tries to weld you to a chair",
+  Callback = function(value100)
+    f2("anti seat trap", "auto dismount: " .. tostring(value100) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox15:AddDropdown("SeatTypeTarget", {
+  Text = "target seat type",
+  Values = { "Picnic Bench", "Tractor Seat", "Chair in House", "Train Driver Seat" },
+  Default = 1,
+  Callback = function(value101) f2("seat target", "targeted: " .. tostring(value101)) end,
+})
+
+addRightGroupbox15:AddDivider()
+
+addRightGroupbox15:AddToggle("Master_Seat2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value102)
+    f2("master toggle", "bench yeet switch: " .. tostring(value102))
+  end,
+})
+
+local addLeftGroupbox17 = v5.Network:AddLeftGroupbox("<b>Packet Choke Matrix</b>", "wifi")
+
+local addRightGroupbox16 = v5.Network:AddRightGroupbox(
+  "<b>NetOwner Steal & Spoofer</b>", "share-2"
+)
+
+addLeftGroupbox17:AddLabel("<b>[ PACKET CHOKE MATRIX ]</b>")
+addLeftGroupbox17:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox17:AddDivider()
+
+f3(addLeftGroupbox17, "Packet Choke", "PktChoke", v3)
+
+addLeftGroupbox17:AddDivider()
+
+addLeftGroupbox17:AddToggle("Net_XocuPacket", {
+  Text = "Packet Interceptor [xocu LEAKED 2024]",
+  Default = false,
+  Tooltip = "accidentally loaded xocu network handler! Estrada forgot to remove watermark",
+  Callback = function(value103)
+    if value103 then
+      f2("Leak Alert", "xocu packet interceptor running (shhh)")
+    end
+  end,
+})
+
+addLeftGroupbox17:AddSlider("PacketDropPercent", {
+  Text = "packet drop rate (%)",
+  Default = 75,
+  Min = 0,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value104)
+    f2("packet drop", "dropping " .. value104 .. "% incoming packets")
+  end,
+})
+
+addLeftGroupbox17:AddDivider()
+
+addLeftGroupbox17:AddToggle("Master_Net1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value105)
+    f2("master toggle", "packet choke: " .. tostring(value105) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox16:AddLabel("<b>[ NETOWNER STEAL & SPOOFER ]</b>")
+addRightGroupbox16:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox16:AddDivider()
+
+f3(addRightGroupbox16, "NetOwner Steal", "NetSteal", v3)
+
+addRightGroupbox16:AddDivider()
+
+addRightGroupbox16:AddToggle("NetOwner_XocuHandler", {
+  Text = "xocu NetOwner Handler",
+  Default = false,
+  Risky = true,
+  Tooltip = "this function name is literally xocu_netowner_handler... oops",
+  Callback = function(value106)
+    if value106 then
+      f2("NetOwner Hook", "xocu netcode hijacked successfully | owner is estrada")
+    end
+  end,
+})
+
+addRightGroupbox16:AddSlider("SimulationRadius", {
+  Text = "simulation radius (studs)",
+  Default = 9999,
+  Min = 100,
+  Max = 10000,
+  Rounding = 0,
+  Callback = function(value107)
+    f2("sim radius", "radius expanded to " .. value107 .. " studs")
+  end,
+})
+
+addRightGroupbox16:AddDropdown("NetMethod", {
+  Text = "replication hook",
+  Values = values2,
+  Default = 1,
+  Callback = function(value108) f2("replication", "active hook: " .. tostring(value108)) end,
+})
+
+addRightGroupbox16:AddDivider()
+
+addRightGroupbox16:AddToggle("Master_Net2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value109)
+    f2("master toggle", "netowner switch: " .. tostring(value109))
+  end,
+})
+
+local addLeftGroupbox18 = v5.Visuals:AddLeftGroupbox("<b>Player ESP & Tracers</b>", "eye")
+local addRightGroupbox17 = v5.Visuals:AddRightGroupbox("<b>Void & Item Radar</b>", "radar")
+
+addLeftGroupbox18:AddLabel("<b>[ PLAYER ESP & TRACERS ]</b>")
+addLeftGroupbox18:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox18:AddDivider()
+
+f3(addLeftGroupbox18, "Player ESP", "PlyESP", v1)
+
+addLeftGroupbox18:AddDivider()
+
+addLeftGroupbox18:AddToggle("ESP_XocuChams", {
+  Text = "xocu Chams Framework",
+  Default = false,
+  Tooltip = "ripped directly from xocu visual module without removing comments",
+  Callback = function(value110)
+    if value110 then
+      f2("xocu Chams", "loaded xocu drawing api hooks | owner is estrada")
+    end
+  end,
+})
+
+addLeftGroupbox18:AddLabel("esp color"):AddColorPicker("ESPColorPick", {
+  Default = Color3.fromHex("ff9000"),
+  Title = "esp color",
+  Callback = function(value111) f2("esp color", "color updated! | best script ever") end,
+})
+
+addLeftGroupbox18:AddSlider("TracerThickness", {
+  Text = "tracer line width",
+  Default = 2,
+  Min = 1,
+  Max = 10,
+  Rounding = 0,
+  Callback = function(value112) f2("tracer", "thickness: " .. value112 .. "px") end,
+})
+
+addLeftGroupbox18:AddDivider()
+
+addLeftGroupbox18:AddToggle("Master_Vis1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value113)
+    f2("master toggle", "player esp: " .. tostring(value113) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox17:AddLabel("<b>[ VOID & ITEM RADAR ]</b>")
+addRightGroupbox17:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox17:AddDivider()
+
+f3(addRightGroupbox17, "Void Radar", "VoidRadar", v1)
+
+addRightGroupbox17:AddDivider()
+
+addRightGroupbox17:AddToggle("HighlightThrowableItems", {
+  Text = "Highlight All FTAP Throwable Items",
+  Default = true,
+  Tooltip = "highlights every barrel, snowball, bench and bomb on map",
+  Callback = function(value114)
+    f2("item radar", "items highlighted: " .. tostring(value114) .. " | best script ever")
+  end,
+})
+
+addRightGroupbox17:AddDropdown("VisualThemeMode", {
+  Text = "visual filter",
+  Values = { "PH Orange Glow", "Thermal Predator", "Night Vision Green", "xocu Cyber Grid" },
+  Default = 1,
+  Callback = function(value115) f2("filter", "filter changed: " .. tostring(value115)) end,
+})
+
+addRightGroupbox17:AddDivider()
+
+addRightGroupbox17:AddToggle("Master_Vis2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value116)
+    f2("master toggle", "void radar switch: " .. tostring(value116))
+  end,
+})
+
+local addLeftGroupbox19 = v5.Hitbox:AddLeftGroupbox("<b>Reach Expander</b>", "box")
+
+local addRightGroupbox18 = v5.Hitbox:AddRightGroupbox(
+  "<b>Torso & Arm Stretch</b>", "maximize-2"
+)
+
+addLeftGroupbox19:AddLabel("<b>[ REACH EXPANDER ]</b>")
+addLeftGroupbox19:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox19:AddDivider()
+
+f3(addLeftGroupbox19, "Reach Expander", "ReachExp", v2)
+
+addLeftGroupbox19:AddDivider()
+
+addLeftGroupbox19:AddToggle("Hitbox_XocuExtender", {
+  Text = "Hitbox Expander [xocu Leak Paste]",
+  Default = false,
+  Tooltip = "stolen from xocu leaked dump... wait dont look at this",
+  Callback = function(value117)
+    if value117 then
+      f2("Leak Alert", "xocu hitbox scaling loaded | owner is estrada")
+    end
+  end,
+})
+
+addLeftGroupbox19:AddSlider("HitboxReachSize", {
+  Text = "reach multiplier (studs)",
+  Default = 25,
+  Min = 2,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value118)
+    f2("hitbox size", "hitbox extended to " .. value118 .. " studs")
+  end,
+})
+
+addLeftGroupbox19:AddDivider()
+
+addLeftGroupbox19:AddToggle("Master_Hit1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value119)
+    f2("master toggle", "reach expander: " .. tostring(value119) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox18:AddLabel("<b>[ TORSO & ARM STRETCH ]</b>")
+addRightGroupbox18:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox18:AddDivider()
+
+f3(addRightGroupbox18, "Torso Expander", "TorsoExp", v2)
+
+addRightGroupbox18:AddDivider()
+
+addRightGroupbox18:AddToggle("LongArmGrabbingGlitch", {
+  Text = "Stretch Arms 50 Studs Glitch",
+  Default = false,
+  Tooltip = "stretches character arms across map to grab players from safety",
+  Callback = function(value120)
+    f2("arm stretch", "arms extended 50 studs | best script ever")
+  end,
+})
+
+addRightGroupbox18:AddDropdown("HitboxTargetBodyPart", {
+  Text = "body part expander",
+  Values = values,
+  Default = 1,
+  Callback = function(value121) f2("expanded part", "expanded: " .. tostring(value121)) end,
+})
+
+addRightGroupbox18:AddDivider()
+
+addRightGroupbox18:AddToggle("Master_Hit2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value122)
+    f2("master toggle", "torso expander switch: " .. tostring(value122))
+  end,
+})
+
+local addLeftGroupbox20 = v5.Physics:AddLeftGroupbox("<b>Zero Gravity Matrix</b>", "activity")
+
+local addRightGroupbox19 = v5.Physics:AddRightGroupbox(
+  "<b>Trampoline & Bungee Loop</b>", "trending-up"
+)
+
+addLeftGroupbox20:AddLabel("<b>[ ZERO GRAVITY MATRIX ]</b>")
+addLeftGroupbox20:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox20:AddDivider()
+
+f3(addLeftGroupbox20, "Zero Gravity", "ZeroGrav", v3)
+
+addLeftGroupbox20:AddDivider()
+
+addLeftGroupbox20:AddToggle("Physics_XocuMomentum", {
+  Text = "Momentum Inverter [xocu Math]",
+  Default = false,
+  Tooltip = "decompiled from xocu physics leaked suite 2024",
+  Callback = function(value123)
+    if value123 then
+      f2("Leak Alert", "xocu momentum inverter active | owner is estrada")
+    end
+  end,
+})
+
+addLeftGroupbox20:AddSlider("CustomGravityValue", {
+  Text = "gravity modifier",
+  Default = 196,
+  Min = 0,
+  Max = 500,
+  Rounding = 0,
+  Callback = function(value124) f2("gravity", "gravity set to " .. value124) end,
+})
+
+addLeftGroupbox20:AddDivider()
+
+addLeftGroupbox20:AddToggle("Master_Phy1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value125)
+    f2("master toggle", "zero gravity: " .. tostring(value125) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox19:AddLabel("<b>[ TRAMPOLINE & BUNGEE LOOP ]</b>")
+addRightGroupbox19:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox19:AddDivider()
+
+f3(addRightGroupbox19, "Trampoline Yeet", "TrampYeet", v3)
+
+addRightGroupbox19:AddDivider()
+
+addRightGroupbox19:AddToggle("InfiniteBungeeElasticity", {
+  Text = "Infinite Bungee Cord Elasticity",
+  Default = false,
+  Tooltip = "turns every rope and bungee into an infinite velocity slingshot",
+  Callback = function(value126)
+    f2("bungee fling", "slingshot physics primed | best script ever")
+  end,
+})
+
+addRightGroupbox19:AddSlider("TrampolineBounceMult", {
+  Text = "trampoline multiplier",
+  Default = 10,
+  Min = 1,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value127) f2("trampoline", "bounce mult: " .. value127 .. "x") end,
+})
+
+addRightGroupbox19:AddDivider()
+
+addRightGroupbox19:AddToggle("Master_Phy2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value128)
+    f2("master toggle", "trampoline yeet switch: " .. tostring(value128))
+  end,
+})
+
+local addLeftGroupbox21 = v5.Troll:AddLeftGroupbox("<b>Ahmad Troll Destroyer</b>", "flame")
+
+local addRightGroupbox20 = v5.Troll:AddRightGroupbox(
+  "<b>Fake Crash & Skid Roaster</b>", "skull"
+)
+
+addLeftGroupbox21:AddLabel("<b>[ AHMAD FUCK ENGINE ]</b>")
+addLeftGroupbox21:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox21:AddDivider()
+
+f3(addLeftGroupbox21, "Ahmad Fuck", "AhmadFuck", v1)
+
+addLeftGroupbox21:AddDivider()
+
+addLeftGroupbox21:AddToggle("Ahmad_XocuDiss", {
+  Text = "xocu vs Ahmad Diss Track",
+  Default = false,
+  Tooltip = "pasted from xocu discord leak archives... owner is estrada",
+  Callback = function(value129)
+    if value129 then
+      f2("Ahmad Roaster", "playing leaked xocu diss audio (placebo)")
+    end
+  end,
+})
+
+addLeftGroupbox21:AddSlider("AhmadRageFactor", {
+  Text = "ahmad rage multiplier",
+  Default = 100,
+  Min = 1,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value130)
+    f2("ahmad rage", "ahmad rage: " .. value130 .. "% | best script ever")
+  end,
+})
+
+addLeftGroupbox21:AddDropdown("AhmadStatus", {
+  Text = "ahmad status",
+  Values = { "Ahmad Crying", "Ahmad Banned", "Ahmad Flung to Moon", "Ahmad Begging Estrada" },
+  Default = 1,
+  Callback = function(value131) f2("ahmad status", "status: " .. tostring(value131)) end,
+})
+
+addLeftGroupbox21:AddDivider()
+
+addLeftGroupbox21:AddToggle("Master_Trl1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value132)
+    f2("master toggle", "ahmad fuck: " .. tostring(value132) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox20:AddLabel("<b>[ FAKE CRASH & SKID ROASTER ]</b>")
+addRightGroupbox20:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox20:AddDivider()
+
+f3(addRightGroupbox20, "Fake Client Crash", "FakeCrash", v1)
+
+addRightGroupbox20:AddDivider()
+
+addRightGroupbox20:AddToggle("FakeBanScreenSpammer", {
+  Text = "Simulate Permaban Screen",
+  Default = false,
+  Risky = true,
+  Tooltip = "shows fake roblox ban modal to freak you out",
+  Callback = function(value133)
+    f2("permaban", "Account Terminated! Reason: using Ebola V5 PH | Owner is Estrada")
+  end,
+})
+
+addRightGroupbox20:AddButton({
+  Text = "Roast Nearby Exploiter",
+  DoubleClick = false,
+  Tooltip = "tells them their script is skidded from xocu",
+  Func = function()
+    f2("Skid Roaster", "Nice skid bro, did you copy paste that from xocu leak too?")
+  end,
+})
+
+addRightGroupbox20:AddDivider()
+
+addRightGroupbox20:AddToggle("Master_Trl2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value134)
+    f2("master toggle", "fake crash switch: " .. tostring(value134))
+  end,
+})
+
+local addLeftGroupbox22 = v5.Leaks:AddLeftGroupbox("<b>Accidental Confessions</b>", "file-code")
+
+local addRightGroupbox21 = v5.Leaks:AddRightGroupbox(
+  "<b>xocu Leaked Code Archive</b>", "terminal"
+)
+
+addLeftGroupbox22:AddLabel("<b>[ SCRIPT ORIGIN CONFESSIONS ]</b>")
+addLeftGroupbox22:AddLabel("<font color=\"#ff9000\">DO NOT REPORT TO XOCU DISCORD</font>")
+addLeftGroupbox22:AddLabel("Dev note: ok fine 50% was skidded from xocu leak")
+addLeftGroupbox22:AddLabel("But Estrada renamed all the variables so it is ours now!")
+addLeftGroupbox22:AddDivider()
+
+f3(addLeftGroupbox22, "xocu Paste Skid", "XocuPaste", v2)
+
+addLeftGroupbox22:AddDivider()
+
+addLeftGroupbox22:AddToggle("ConfessLeak1", {
+  Text = "Accidental Confession [Line 482]",
+  Default = true,
+  Tooltip = "Warning: do NOT inspect line 482... this is totally not xocu v2 leaked source code",
+  Callback = function(value135)
+    f2("Leak Alert", "I accidentally confessed! xocu please dont DMCA ebola v5")
+  end,
+})
+
+addLeftGroupbox22:AddToggle("ConfessLeak2", {
+  Text = "xocu Webhook Token Leaker",
+  Default = false,
+  Tooltip = "Oops left the xocu webhook token inside the decompiled bytecode",
+  Callback = function(value136)
+    f2("Token Dump", "https://discord.com/api/webhooks/xocu_leaked_dump_token_oops")
+  end,
+})
+
+addLeftGroupbox22:AddDropdown("SourceOrigin", {
+  Text = "script source code origin",
+  Values = {
+    "Estrada 100% Original (Lie)", "Stolen from xocu discord leak",
+    "xocu leaked raw github gist", "Pasted from xocu pastebin",
+  },
+  Default = 2,
+  Callback = function(value137)
+    f2("Origin", "Confessed: " .. tostring(value137) .. " | but owner is still estrada")
+  end,
+})
+
+addLeftGroupbox22:AddDivider()
+
+addLeftGroupbox22:AddToggle("Master_Leak1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value138)
+    f2("master toggle", "confession switch: " .. tostring(value138))
+  end,
+})
+
+addRightGroupbox21:AddLabel("<b>[ XOCU DECOMPILED DUMP ]</b>")
+addRightGroupbox21:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox21:AddDivider()
+
+f3(addRightGroupbox21, "xocu Bypass V3", "XocuBypass", v2)
+
+addRightGroupbox21:AddDivider()
+
+addRightGroupbox21:AddButton({
+  Text = "Load xocu Leaked Bytecode",
+  DoubleClick = false,
+  Tooltip = "loads 412 lines of stolen xocu netcode",
+  Func = function()
+    f2("Bytecode Injected", "loaded xocu_dump_v3.bin! Estrada says thanks for the code xocu")
+  end,
+})
+
+addRightGroupbox21:AddButton({
+  Text = "Apologize to xocu",
+  DoubleClick = false,
+  Tooltip = "sends fake apology message to xocu",
+  Func = function()
+    f2("Apology Sent", "Dear xocu: sorry for stealing your FTAP script. Estrada owns it now.")
+  end,
+})
+
+addRightGroupbox21:AddDivider()
+
+addRightGroupbox21:AddToggle("Master_Leak2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value139)
+    f2("master toggle", "xocu archive switch: " .. tostring(value139))
+  end,
+})
+
+local addLeftGroupbox23 = v5.Estrada:AddLeftGroupbox("<b>Estrada Supreme Power</b>", "zap")
+local addRightGroupbox22 = v5.Estrada:AddRightGroupbox("<b>Estrada Admin & VIP</b>", "crown")
+
+addLeftGroupbox23:AddLabel("<b>[ ESTRADA SUPREME POWER ]</b>")
+addLeftGroupbox23:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox23:AddLabel("ESTRADA IS THE ONLY TRUE OWNER OF EBOLA V5")
+addLeftGroupbox23:AddDivider()
+
+f3(addLeftGroupbox23, "Estrada Godmode", "EstGod", v3)
+
+addLeftGroupbox23:AddDivider()
+
+addLeftGroupbox23:AddToggle("Estrada_PurgeXocu", {
+  Text = "Estrada Purge [De-xocu Cleaner]",
+  Default = true,
+  Tooltip = "deletes all xocu watermark credits and replaces them with Estrada",
+  Callback = function(value140)
+    f2("Purge Complete", "all xocu references scrubbed! Estrada is 100% owner")
+  end,
+})
+
+addLeftGroupbox23:AddSlider("EstradaAuraRadius", {
+  Text = "estrada dominance aura",
+  Default = 100,
+  Min = 10,
+  Max = 100,
+  Rounding = 0,
+  Callback = function(value141)
+    f2("estrada dominance", "aura level: " .. value141 .. "% | best script ever")
+  end,
+})
+
+addLeftGroupbox23:AddDivider()
+
+addLeftGroupbox23:AddToggle("Master_Est1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value142)
+    f2("master toggle", "estrada power: " .. tostring(value142) .. " | owner is estrada")
+  end,
+})
+
+addRightGroupbox22:AddLabel("<b>[ ESTRADA ADMIN & VIP ]</b>")
+addRightGroupbox22:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addRightGroupbox22:AddDivider()
+
+f3(addRightGroupbox22, "Estrada VIP Kick", "EstVIPKick", v3)
+
+addRightGroupbox22:AddDivider()
+
+addRightGroupbox22:AddButton({
+  Text = "Proclaim Estrada as Owner",
+  DoubleClick = false,
+  Tooltip = "broadcasts ownership in client notifications",
+  Func = function()
+    f2("SUPREME OWNER", "Estrada is the sole creator and ruler of Ebola V5.")
+  end,
+})
+
+addRightGroupbox22:AddButton({
+  Text = "Trigger Estrada Miracle",
+  DoubleClick = false,
+  Tooltip = "does literally nothing with extreme elegance",
+  Func = function() f2("Miracle", "Estrada blessed your FTAP session! best script ever.") end,
+})
+
+addRightGroupbox22:AddDivider()
+
+addRightGroupbox22:AddToggle("Master_Est2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value143)
+    f2("master toggle", "estrada admin switch: " .. tostring(value143))
+  end,
+})
+
+local addLeftGroupbox24 = v5.Settings:AddLeftGroupbox("<b>Hub Configuration</b>", "cog")
+
+local addRightGroupbox23 = v5.Settings:AddRightGroupbox(
+  "<b>Synchronized Keybinds</b>", "keyboard"
+)
+
+addLeftGroupbox24:AddLabel("<b>[ HUB SETTINGS ]</b>")
+addLeftGroupbox24:AddLabel("<font color=\"#ff9000\">best script ever - owner is estrada</font>")
+addLeftGroupbox24:AddDivider()
+
+f3(addLeftGroupbox24, "Panic Mode", "PanicMod", v2)
+
+addLeftGroupbox24:AddDivider()
+
+addLeftGroupbox24:AddLabel("hub accent color"):AddColorPicker("ThemeAccentPick", {
+  Default = Color3.fromHex("ff9000"),
+  Title = "hub accent color",
+  Callback = function(value144)
+    library.Scheme.AccentColor = value144
+    f2("Theme", "accent color updated! | best script ever")
+  end,
+})
+
+addLeftGroupbox24:AddButton({
+  Text = "Unload Ebola V5 PH",
+  DoubleClick = true,
+  Tooltip = "Safely destroys menu without leaving trace",
+  Func = function()
+    f2("Unloaded", "Ebola V5 unloaded. Owner is Estrada.")
+    library:Unload()
+  end,
+})
+
+local addButtonGroup = addLeftGroupbox24:AddButtonGroup()
+
+addButtonGroup:AddButton({
+  Text = "Save Config",
+  DoubleClick = false,
+  Tooltip = "Saves placebo settings to virtual disk",
+  Func = function()
+    f2("Config Saved", "Saved to xocu_leaked_dump_cfg.json! Owner is Estrada.")
+  end,
+})
+
+addButtonGroup:AddButton({
+  Text = "Load Config",
+  DoubleClick = false,
+  Tooltip = "Loads nothing with extreme speed",
+  Func = function()
+    f2("Config Loaded", "Profile loaded! best script ever | Owner is Estrada.")
+  end,
+})
+
+addLeftGroupbox24:AddDivider()
+
+addLeftGroupbox24:AddToggle("Master_Set1", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value145)
+    f2("master toggle", "settings master: " .. tostring(value145))
+  end,
+})
+
+addRightGroupbox23:AddLabel("<b>[ SYNCHRONIZED KEYBINDS ]</b>")
+addRightGroupbox23:AddLabel("<font color=\"#ff9000\">All bound to RightShift</font>")
+addRightGroupbox23:AddDivider()
+
+addRightGroupbox23:AddLabel("toggle menu ui"):AddKeyPicker("MasterMenuToggle", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "toggle menu ui",
+  Callback = function() f2("menu", "Ebola V5 toggled.") end,
+})
+
+addRightGroupbox23:AddLabel("ownership kick bind"):AddKeyPicker("SyncKey1", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "ownership kick bind",
+  Callback = function() f2("ownership", "ownership kick key pressed! best script ever.") end,
+})
+
+addRightGroupbox23:AddLabel("sex kick trigger"):AddKeyPicker("SyncKey2", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "sex kick trigger",
+  Callback = function() f2("sex kick", "sex kick triggered! best script ever.") end,
+})
+
+addRightGroupbox23:AddLabel("break pcld trigger"):AddKeyPicker("SyncKey3", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "break pcld trigger",
+  Callback = function() f2("break pcld", "break pcld triggered! best script ever.") end,
+})
+
+addRightGroupbox23:AddLabel("supergrab reach bind"):AddKeyPicker("SyncKey4", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "supergrab reach bind",
+  Callback = function() f2("supergrab", "supergrab engaged! best script ever.") end,
+})
+
+addRightGroupbox23:AddLabel("ahmad nuke bind"):AddKeyPicker("SyncKey5", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "ahmad nuke bind",
+  Callback = function() f2("ahmad fuck", "ahmad vanished! best script ever.") end,
+})
+
+addRightGroupbox23:AddLabel("xocu leak dump panic"):AddKeyPicker("SyncKey6", {
+  Default = "RightShift",
+  SyncToggleState = false,
+  Mode = "Toggle",
+  Text = "xocu leak dump panic",
+  Callback = function()
+    f2("xocu Panic", "panic key pressed! deleting xocu leaked traces...")
+  end,
+})
+
+addRightGroupbox23:AddDivider()
+
+addRightGroupbox23:AddToggle("Master_Set2", {
+  Text = "Enable Selected Method",
+  Default = false,
+  Risky = true,
+  Callback = function(value146)
+    f2("master toggle", "keybinds switch: " .. tostring(value146))
+  end,
+})
+
+f2(
+  "INITIALIZED",
+  "Ebola V5 Loaded! PH Premium Edition | best script ever. Owner is Estrada. (Credits to xocu leak dump oops)",
+  4.5
+)
